@@ -24,6 +24,20 @@
           style="width: 240px"
         />
         <span class="text-sm text-gray-500">共 {{ serialNumbers?.length ?? 0 }} 条</span>
+        <div class="ml-auto">
+          <n-pagination
+            v-if="serialNumbers && serialNumbers.length > 0"
+            :page="page"
+            :page-count="pageCount"
+            :page-size="pageSize"
+            :page-sizes="pageSizes"
+            :item-count="filteredData?.length"
+            show-size-picker
+            show-quick-jumper
+            @update:page="page = $event"
+            @update:page-size="onPageSizeChange"
+          />
+        </div>
       </div>
       <n-data-table
         :columns="columns"
@@ -34,20 +48,6 @@
         :max-height="600"
         @update:sorter="onSorterChange"
       />
-      <div class="flex justify-end">
-        <n-pagination
-          v-if="serialNumbers && serialNumbers.length > 0"
-          :page="page"
-          :page-count="pageCount"
-          :page-size="pageSize"
-          :page-sizes="pageSizes"
-          :item-count="filteredData?.length"
-          show-size-picker
-          show-quick-jumper
-          @update:page="page = $event"
-          @update:page-size="onPageSizeChange"
-        />
-      </div>
     </template>
   </div>
 </template>
